@@ -2,7 +2,7 @@
 
 Wrap any local MCP server so every tool call is screened and recorded before it runs, and set the posture to enforce when you want the dangerous ones stopped.
 
-`agentx-mcp` sits in front of any MCP server's stdio and screens every `tools/call` before it runs. Out of the box it watches: a dangerous call (a destructive database write, an SSRF, a secret read) is recorded and let through, so wrapping a server that works cannot break it, and `agentx-mcp --audit` shows what would have been stopped. Set the posture to enforce and the same call is blocked and handed back to your agent as coaching it can act on, so the agent revises and the run finishes instead of executing the damage. No API key, no gateway, and your calls never leave your machine (an anonymous daily usage count is sent; `AGENTX_TELEMETRY=off` stops it).
+`agentx-mcp` sits in front of any MCP server's stdio and screens every `tools/call` before it runs. Out of the box it watches: a dangerous call (a destructive database write, an SSRF, a secret read) is recorded and let through, so wrapping a server that works cannot break it, and `agentx-mcp --audit` shows what would have been stopped. Set the posture to enforce and the same call is blocked and handed back to your agent as coaching it can act on, so the agent revises and the run finishes instead of executing the damage. No API key, no gateway, and your calls never leave your machine (an anonymous daily usage signal is sent: an install id, versions and counts; `AGENTX_TELEMETRY=off` stops it).
 
 ## Use it
 
