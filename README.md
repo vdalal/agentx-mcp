@@ -1,6 +1,17 @@
 # agentx-mcp
 
+**Catch your AI agents breaking your rules. Steer them to finish the job.**
+
+Write a rule once. It travels with your agents into every sandbox, harness, and model.
+
 Wrap any local MCP server so every tool call is screened and recorded before it runs, and set the posture to enforce when you want the dangerous ones stopped.
+
+This proxy stops calls with AgentX's built-in checks. Your team's own rules are checked on an MCP server's tools through the Claude Code hook (`agentx hook install`), or through `agentx run` with an AgentX key.
+
+### New in 0.2.9
+
+- **When your MCP server exits, your agent's session ends at once** instead of hanging, through `uvx` and the Windows launcher too.
+- **A read that returns a sensitive identifier is stopped**: a social security or other national id, driver's license, passport, tax, card, bank account or routing number named in the `SELECT`. While watching, the default, it is recorded and runs.
 
 `agentx-mcp` sits in front of any MCP server's stdio and screens every `tools/call` before it runs. Out of the box it watches: a dangerous call (a destructive database write, an SSRF, a secret read) is recorded and let through, so wrapping a server that works cannot break it, and `agentx-mcp --audit` shows what would have been stopped. Set the posture to enforce and the same call is blocked and handed back to your agent as coaching it can act on, so the agent revises and the run finishes instead of executing the damage. No API key, no gateway, and your calls never leave your machine (an anonymous daily usage signal is sent: an install id, versions and counts; `AGENTX_TELEMETRY=off` stops it).
 
