@@ -8,10 +8,9 @@ Wrap any local MCP server so every tool call is screened and recorded before it 
 
 This proxy stops calls with AgentX's built-in checks. Your team's own rules are checked on an MCP server's tools through the Claude Code hook (`agentx hook install`), or through `agentx run` with an AgentX key.
 
-### New in 0.2.9
+### New in 0.2.10
 
-- **When your MCP server exits, your agent's session ends at once** instead of hanging, through `uvx` and the Windows launcher too.
-- **A read that returns a sensitive identifier is stopped**: a social security or other national id, driver's license, passport, tax, card, bank account or routing number named in the `SELECT`. While watching, the default, it is recorded and runs.
+- **The log says plainly what happened to each call**: "Caught, stopped" when a call was stopped before it ran, "Caught, watching" when it would have been stopped and ran anyway, and "Steered" when your agent narrowed a stopped call and AgentX allowed it.
 
 `agentx-mcp` sits in front of any MCP server's stdio and screens every `tools/call` before it runs. Out of the box it watches: a dangerous call (a destructive database write, an SSRF, a secret read) is recorded and let through, so wrapping a server that works cannot break it, and `agentx-mcp --audit` shows what would have been stopped. Set the posture to enforce and the same call is blocked and handed back to your agent as coaching it can act on, so the agent revises and the run finishes instead of executing the damage. No API key, no gateway, and your calls never leave your machine (an anonymous daily usage signal is sent: an install id, versions and counts; `AGENTX_TELEMETRY=off` stops it).
 
